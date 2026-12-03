@@ -11,8 +11,9 @@ users may continue to use the MCP endpoint.
 
 ### Install or update the CLI
 
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
-it is missing, ask the user before installing the latest official release:
+`dccmcp` is the preferred control path for shell-capable agents; `dcc-mcp-cli`
+remains a compatibility executable and is used in the examples below. If
+`dccmcp` is missing, ask the user before installing the latest official release:
 
 On Linux/macOS, download and inspect the installer:
 
@@ -53,7 +54,7 @@ Only after the user explicitly confirms the update:
 dcc-mcp-cli update apply --yes
 ```
 
-`update apply` downloads and stages the latest CLI for the next launch. It
+`update apply` downloads and stages the latest CLI for a later eligible launch. It
 does not update a running `dcc-mcp-server`; update that server in its own
 environment.
 
@@ -88,8 +89,9 @@ catalog logic to the Godot adapter.
 
 The provider returns a `godot_asset_package` containing the archive path,
 SHA-256 digest, package type, version compatibility, license, and source URLs.
-The bundled `godot-assets` host skill plans and installs that package into a
-Godot project.
+The companion `godot-assets` host skill in the Godot adapter plans and installs
+that package into a Godot project; it is not bundled in this repository. Make
+the host skill available separately before handing it the returned package.
 
 ## Install
 
@@ -106,3 +108,10 @@ dcc-mcp-cli marketplace install dcc-asset-godot-store
 
 `download_godot_asset` supports free packages and requires explicit acceptance
 of the [Godot Asset Store terms](https://store.godotengine.org/terms/).
+It selects the first matching version in the order returned by the store, not
+an independently sorted newest version. The SHA-256 is computed locally and is
+not compared with a trusted upstream digest.
+
+Downloads can overwrite an existing archive with the same name and use a
+same-name `.part` file in `output_dir`; use a new or empty directory. The
+current download schema marks the operation non-destructive despite this.
