@@ -97,9 +97,13 @@ the host skill available separately before handing it the returned package.
 ## Install
 
 ```bash
-dccmcp marketplace add dcc-mcp/dcc-asset-godot-store
 dccmcp marketplace install dcc-asset-godot-store
 ```
+
+The official marketplace lists this provider. `marketplace add` adds a catalog
+source, not an individual provider repository. The catalog pins a source
+revision, which can differ from the current repository main branch; inspect the
+selected entry before installation.
 
 ## Tools
 
