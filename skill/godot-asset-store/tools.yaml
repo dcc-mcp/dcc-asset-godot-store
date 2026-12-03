@@ -79,7 +79,7 @@ tools:
           description: Confirm acceptance of the Godot Asset Store terms for this download.
         version:
           type: string
-          description: Exact asset version. Defaults to the first compatible version in store order.
+          description: Exact asset version. Defaults to the first version in store order; Godot compatibility is filtered only when godot_version is supplied.
         godot_version:
           type: string
           description: Godot version used to filter compatible packages, for example 4.4.

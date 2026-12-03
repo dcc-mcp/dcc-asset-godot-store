@@ -31,7 +31,8 @@ skill provided by the Godot adapter, if available, to plan an installation.
 Downloads require `accept_terms: true`. Paid assets are reported but are not
 downloaded because checkout and license acceptance require an interactive user.
 The first version matching the requested filters is selected in store order;
-it is not independently sorted by version. SHA-256 is calculated locally, not
+it is not independently sorted by version. Godot compatibility filtering occurs
+only when `godot_version` is supplied. SHA-256 is calculated locally, not
 compared with a trusted upstream digest.
 
 The download can overwrite a same-name archive and uses a same-name `.part`
